@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️ my love</title>
+
+<style>
+
+/* ---------- GLOBAL ---------- */
+
+body{
+margin:0;
+font-family: Georgia, serif;
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* ---------- PASSWORD PAGE ---------- */
+
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+input{
+padding:12px;
+border-radius:25px;
+border:none;
+width:80%;
+max-width:250px;
+margin-top:10px;
+font-size:16px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4d88;
+color:white;
+font-size:16px;
+margin-top:15px;
+cursor:pointer;
+}
+
+/* ---------- MAIN PAGE ---------- */
+
+#mainPage{
+display:none;
+padding:20px;
+background:linear-gradient(to right,#ffd6e0,#f7a1b5);
+color:#4a2c2a;
+text-align:center;
+}
+
+/* ---------- LETTER SECTION ---------- */
+
+.section{
+background:white;
+margin:25px auto;
+padding:20px;
+border-radius:18px;
+max-width:700px;
+line-height:1.7;
+font-size:16px;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* ---------- MOBILE TEXT ---------- */
+
+@media (max-width:600px){
+.section{
+font-size:15px;
+padding:18px;
+}
+}
+
+/* ---------- HEART ANIMATION ---------- */
+
+.heart{
+position:fixed;
+color:red;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* ---------- RED EASTER EGG ---------- */
+
+#easterEgg{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#8B0000;
+color:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+z-index:999;
+animation:fadeIn 1s;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+<div id="loginPage">
+<h1>Enter Password ❤️</h1>
+<input type="password" id="password">
+<button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+
+<h1 id="typewriter"></h1>
+
+<!-- MUSIC -->
+<audio autoplay loop id="bgMusic">
+  <source src="our_song.mp3" type"audio/mpeg">
+</audio>
+
+<div class="section">
+<h2>💌 My Heart To You</h2>
+
+<p>
+I don’t know if you’ll read this with a smile or a heavy heart, but I hope you read it knowing it was written honestly. Tomorrow is Valentine’s Day, and instead of pretending everything is perfect, I wanted to be real with you.
+</p>
+
+<p>
+I know you are upset, and I am truly sorry for hurting you. Not a casual sorry… but a deep, meaningful one. You never deserved pain from me.And i actually didn`t mean to hurt you i was throwing some tantrums but ik it was too rude.
+</p>
+
+<p>
+You are my comfort, my happiness, and someone who makes my ordinary days feel special.Yeah i felt bad when you my everything my bestie my big support started losing interest in me when i say something you`ll just forget about it. Losing your warmth, even temporarily, feels heavy.
+</p>
+
+<p>
+I don’t want ego between us. I want understanding, patience, and us growing stronger together.I will not do this again won`t even ask for time but just please don`t turn your face away from me you said many words that day which made my heart so heavy even you left me behind when i just had you as my last hope & you have left me with nothinh but guilt.
+</p>
+
+<p>
+Even if things feel difficult right now, my feelings for you haven’t changed. I still choose you.
+</p>
+
+<p>
+Happy Valentine’s Day ❤️
+</p>
+
+</div>
+
+<div class="section">
+<h2>⏳ Countdown</h2>
+<p id="countdown"></p>
+<p style="font-size:12px;">(Tap the heart icon 5 times 😉)</p>
+</div>
+
+</div>
+
+<!-- ---------- RED EASTER EGG SCREEN ---------- -->
+
+<div id="easterEgg">
+<h1>❤️ Secret Message ❤️</h1>
+<p>
+No matter how angry you are right now…  
+You are still my safe place.  
+I am still yours.  
+And I will keep choosing you.
+</p>
+<button onclick="closeEgg()">Come Back</button>
+</div>
+
+<script>
+
+/* PASSWORD */
+
+function checkPassword(){
+let pass=document.getElementById("password").value;
+
+if(pass==="iloveyou"){
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+startTypewriter();
+startHearts();
+}
+else{
+alert("Wrong Password 😏");
+}
+}
+
+/* TYPEWRITER */
+
+let text="Welcome To Our Love Story ❤️";
+let i=0;
+
+function startTypewriter(){
+if(i<text.length){
+document.getElementById("typewriter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(startTypewriter,70);
+}
+}
+
+/* HEART FLOATING */
+
+function startHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+heart.onclick=eggTap;
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+},400);
+}
+
+/* ---------- EASTER EGG TRIGGER ---------- */
+
+let tapCount=0;
+
+function eggTap(){
+tapCount++;
+
+if(tapCount>=5){
+document.getElementById("easterEgg").style.display="flex";
+tapCount=0;
+}
+}
+
+function closeEgg(){
+document.getElementById("easterEgg").style.display="none";
+}
+
+/* COUNTDOWN */
+
+let targetDate=new Date("Feb 14, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+let now=new Date().getTime();
+let distance=targetDate-now;
+
+let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+let seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+hours+" Hours "+minutes+" Minutes "+seconds+" Seconds";
+
+},1000);
+  /* BACKGROUND MUSIC */
+  document.addEventListener("click", function(){
+    document.getElementById("bgMusic").play();
+  });
+
+</script>
+
+</body>
+</html>
