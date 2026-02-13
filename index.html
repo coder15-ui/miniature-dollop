@@ -3,21 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You ❤️ my love</title>
+<title>For You ❤️ My Love</title>
 
 <style>
 
-/* ---------- GLOBAL ---------- */
-
 body{
 margin:0;
-font-family: Georgia, serif;
+font-family:Georgia, serif;
 background:black;
 color:white;
 overflow-x:hidden;
 }
 
-/* ---------- PASSWORD PAGE ---------- */
+/* PASSWORD PAGE */
 
 #loginPage{
 height:100vh;
@@ -25,7 +23,6 @@ display:flex;
 justify-content:center;
 align-items:center;
 flex-direction:column;
-padding:20px;
 text-align:center;
 }
 
@@ -50,7 +47,7 @@ margin-top:15px;
 cursor:pointer;
 }
 
-/* ---------- MAIN PAGE ---------- */
+/* MAIN PAGE */
 
 #mainPage{
 display:none;
@@ -59,8 +56,6 @@ background:linear-gradient(to right,#ffd6e0,#f7a1b5);
 color:#4a2c2a;
 text-align:center;
 }
-
-/* ---------- LETTER SECTION ---------- */
 
 .section{
 background:white;
@@ -73,21 +68,13 @@ font-size:16px;
 box-shadow:0 4px 15px rgba(0,0,0,0.2);
 }
 
-/* ---------- MOBILE TEXT ---------- */
-
-@media (max-width:600px){
-.section{
-font-size:15px;
-padding:18px;
-}
-}
-
-/* ---------- HEART ANIMATION ---------- */
+/* HEART FLOAT */
 
 .heart{
 position:fixed;
 color:red;
 animation:float 5s linear infinite;
+cursor:pointer;
 }
 
 @keyframes float{
@@ -95,7 +82,7 @@ animation:float 5s linear infinite;
 100%{transform:translateY(-100vh);}
 }
 
-/* ---------- RED EASTER EGG ---------- */
+/* QUIZ SCREEN */
 
 #easterEgg{
 display:none;
@@ -104,7 +91,7 @@ top:0;
 left:0;
 width:100%;
 height:100%;
-background:#8B0000;
+background:linear-gradient(to right,#8B0000,#b30000);
 color:white;
 justify-content:center;
 align-items:center;
@@ -112,12 +99,13 @@ flex-direction:column;
 text-align:center;
 padding:20px;
 z-index:999;
-animation:fadeIn 1s;
 }
 
-@keyframes fadeIn{
-from{opacity:0;}
-to{opacity:1;}
+/* FIREWORK PARTICLES */
+
+@keyframes explode{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(500px);opacity:0;}
 }
 
 </style>
@@ -137,9 +125,8 @@ to{opacity:1;}
 
 <h1 id="typewriter"></h1>
 
-<!-- MUSIC -->
 <audio autoplay loop id="bgMusic">
-  <source src="our_song.mp3" type"audio/mpeg">
+<source src="our_song.mp3" type="audio/mpeg">
 </audio>
 
 <div class="section">
@@ -150,15 +137,15 @@ I don’t know if you’ll read this with a smile or a heavy heart, but I hope y
 </p>
 
 <p>
-I know you are upset, and I am truly sorry for hurting you. Not a casual sorry… but a deep, meaningful one. You never deserved pain from me.And i actually didn`t mean to hurt you i was throwing some tantrums but ik it was too rude.
+I know you are upset, and I am truly sorry for hurting you. Not a casual sorry… but a deep, meaningful one. I didn’t mean to hurt you. I was throwing tantrums and I know it was rude.
 </p>
 
 <p>
-You are my comfort, my happiness, and someone who makes my ordinary days feel special.Yeah i felt bad when you my everything my bestie my big support started losing interest in me when i say something you`ll just forget about it. Losing your warmth, even temporarily, feels heavy.
+You are my comfort, my happiness, and someone who makes my ordinary days feel special. Losing your warmth even temporarily feels heavy.
 </p>
 
 <p>
-I don’t want ego between us. I want understanding, patience, and us growing stronger together.I will not do this again won`t even ask for time but just please don`t turn your face away from me you said many words that day which made my heart so heavy even you left me behind when i just had you as my last hope & you have left me with nothinh but guilt.
+I don’t want ego between us. I want understanding, patience, and us growing stronger together.
 </p>
 
 <p>
@@ -171,27 +158,20 @@ Happy Valentine’s Day ❤️
 
 </div>
 
+<!-- QUESTION SECTION -->
+
 <div class="section">
-<h2>⏳ Countdown</h2>
-<p id="countdown"></p>
-<p style="font-size:12px;">(Tap the heart icon 5 times 😉)</p>
-</div>
+<h2>❤️ I Have A Question For You ❤️</h2>
+
+<button onclick="openEgg()">Tap Here</button>
 
 </div>
 
-<!-- ---------- RED EASTER EGG SCREEN ---------- -->
-
-  <!-- SECRET HEART BUTTON -->
-<div onclick="openEgg()" 
-style="position:fixed;bottom:20px;right:20px;font-size:28px;cursor:pointer;z-index:500;">
-❤️
 </div>
 
-<!-- RED EASTER EGG SCREEN -->
-<div id="easterEgg" 
-style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;
-background:#8B0000;color:white;justify-content:center;align-items:center;
-flex-direction:column;text-align:center;padding:20px;z-index:999;">
+<!-- QUIZ SCREEN -->
+
+<div id="easterEgg">
 
 <div id="quizBox">
 
@@ -203,7 +183,6 @@ flex-direction:column;text-align:center;padding:20px;z-index:999;">
 </div>
 
 </div>
-
 
 <script>
 
@@ -236,7 +215,13 @@ setTimeout(startTypewriter,70);
 }
 }
 
-/* HEART FLOATING */
+/* MUSIC MOBILE FIX */
+
+document.addEventListener("click", function(){
+document.getElementById("bgMusic").play();
+});
+
+/* FLOATING HEARTS */
 
 function startHearts(){
 setInterval(()=>{
@@ -245,59 +230,24 @@ heart.classList.add("heart");
 heart.innerHTML="❤️";
 heart.style.left=Math.random()*100+"vw";
 heart.style.fontSize=Math.random()*20+15+"px";
-heart.onclick=eggTap;
+heart.onclick=openEgg;
 
 document.body.appendChild(heart);
 
 setTimeout(()=>heart.remove(),5000);
 
-},400);
+},500);
 }
 
-/* ---------- EASTER EGG TRIGGER ---------- */
+/* QUIZ */
 
-let tapCount=0;
-
-function eggTap(){
-tapCount++;
-
-if(tapCount>=5){
-document.getElementById("easterEgg").style.display="flex";
-tapCount=0;
-}
-}
-
-function closeEgg(){
-document.getElementById("easterEgg").style.display="none";
-}
-
-/* COUNTDOWN */
-
-let targetDate=new Date("Feb 14, 2026 00:00:00").getTime();
-
-setInterval(()=>{
-let now=new Date().getTime();
-let distance=targetDate-now;
-
-let hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
-let minutes=Math.floor((distance%(1000*60*60))/(1000*60));
-let seconds=Math.floor((distance%(1000*60))/1000);
-
-document.getElementById("countdown").innerHTML=
-hours+" Hours "+minutes+" Minutes "+seconds+" Seconds";
-
-},1000);
-  /* BACKGROUND MUSIC */
-  document.addEventListener("click", function(){
-    document.getElementById("bgMusic").play();
-  });
-  function openEgg(){
+function openEgg(){
 document.getElementById("easterEgg").style.display="flex";
 }
 
 function forgiveNo(){
 document.getElementById("quizBox").innerHTML=
-"<h2>You have to forgive your baby 🥺❤️</h2><br><button onclick='resetQuiz()'>Okay fine</button>";
+"<h2>You have to forgive your baby 🥺❤️</h2><br><button onclick='forgiveYes()'>Okay Fine</button>";
 }
 
 function forgiveYes(){
@@ -307,35 +257,42 @@ document.getElementById("quizBox").innerHTML=
 <button onclick='celebrate()'>Obviously</button>";
 }
 
-function resetQuiz(){
-document.getElementById("quizBox").innerHTML=
-"<h2>Will you forgive me? 🥺</h2>\
-<button onclick='forgiveYes()'>Yes</button>\
-<button onclick='forgiveNo()'>No</button>";
-}
+/* FIREWORK CELEBRATION */
 
 function celebrate(){
-document.getElementById("quizBox").innerHTML=
-"<h1>YAYYYY ❤️🎉</h1><p>You just made my heart the happiest place in the world.</p>";
 
-startConfetti();
+document.getElementById("quizBox").innerHTML=
+"<h1>YAYYYYY ❤️🎆</h1>\
+<p>You just made my heart the happiest place in the world.</p>\
+<p>Screenshot this and send it to me ❤️</p>";
+
+startFireworks();
 }
 
-function startConfetti(){
-for(let i=0;i<100;i++){
-let conf=document.createElement("div");
-conf.style.position="fixed";
-conf.style.width="8px";
-conf.style.height="8px";
-conf.style.background="white";
-conf.style.left=Math.random()*100+"vw";
-conf.style.top="-10px";
-conf.style.opacity="0.8";
-conf.style.zIndex="1000";
-conf.style.animation="fall 3s linear";
-document.body.appendChild(conf);
+function startFireworks(){
 
-setTimeout(()=>conf.remove(),3000);
+for(let i=0;i<120;i++){
+
+let part=document.createElement("div");
+
+part.style.position="fixed";
+part.style.width="8px";
+part.style.height="8px";
+part.style.background=`hsl(${Math.random()*360},100%,50%)`;
+part.style.left="50%";
+part.style.top="50%";
+part.style.borderRadius="50%";
+part.style.animation="explode 1.5s linear forwards";
+
+let angle=Math.random()*360;
+let distance=Math.random()*300;
+
+part.style.transform=`rotate(${angle}deg) translate(${distance}px)`;
+
+document.body.appendChild(part);
+
+setTimeout(()=>part.remove(),1500);
+
 }
 }
 
